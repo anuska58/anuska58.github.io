@@ -36,10 +36,11 @@
       <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27 4h10l23 56H46l-5-12H23l-5 12H4zM27 20v24.5l5.6-5.2 4.2 8.4 5.6-2.6-4.2-8.2h8.3z"/><path class="cursor" d="M30 26.5v11l3.6-3.4 4.4 8.8 1.6-.8-4.3-8.6h5.4z"/></svg>
       <span>Anuska Acharya</span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <a class="opt" href="#research">Research</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#research">Research</a>
       <a href="#work">Work</a>
-      <a class="opt" href="#experience">Experience</a>
+      <a href="#experience">Experience</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a class="resume" href="assets/Anuska-Acharya-Resume.pdf">Résumé</a>
@@ -137,7 +138,7 @@
         </article>
         <article class="project reveal">
           <div class="project-text">
-            <p class="label">Interactive analysis · 2026</p>
+            <p class="label">Interactive analysis · May 2026</p>
             <h3 class="h2"><a href="projects/himalayan-expedition.html">Himalayan expedition risk</a></h3>
             <p>A dashboard built on 11,358 expedition records from 1950 to 2024. It compares risk, success, team size, season and altitude, and keeps the denominator behind every number in view.</p>
             <span class="more" aria-hidden="true">Read the case study <span class="arrow">→</span></span>
@@ -151,7 +152,7 @@
         </article>
         <article class="project reveal">
           <div class="project-text">
-            <p class="label">Statistical analysis · R</p>
+            <p class="label">Statistical analysis · May 2026</p>
             <h3 class="h2"><a href="projects/flight-delay-analysis.html">Why flight delays compound</a></h3>
             <p>An analysis of 336,776 New York City flights from 2013. Evening departures left about 26 minutes later than morning ones, and departure delay tracked arrival delay almost minute for minute.</p>
             <span class="more" aria-hidden="true">Read the case study <span class="arrow">→</span></span>
@@ -315,5 +316,6 @@
 
 <script src="assets/js/charts.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/menu.js" defer></script>
 </body>
 </html>
