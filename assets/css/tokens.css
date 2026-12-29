@@ -1,0 +1,12 @@
+/* Anuska Acharya brand tokens: drop into the site and use var(--name). Light (mist) is default. */
+:root{
+  --bg:#EAF4F1; --surface:#F7FBFA; --line:#CFE3DD; --ink:#0F2E33; --ink-muted:#4A6469; --on-ink:#EAF4F1;
+  --jade:#3DBE9C; --jade-text:#1A6E58; --sun:#E9A400; --sea-glass:#D3EAE3;
+  --font-display:"Geist",ui-sans-serif,system-ui,sans-serif; --font-sans:"Geist",ui-sans-serif,system-ui,sans-serif; --font-mono:"Geist Mono",ui-monospace,monospace;
+  --space-2:8px; --space-4:16px; --space-6:24px; --space-8:32px; --space-16:64px; --space-32:128px;
+  --radius-sm:6px; --radius-md:14px; --radius-lg:20px; --radius-pill:999px;
+}
+/* Dark (deep teal): used for hero/footer bands via .dark, or the whole site when the visitor prefers dark */
+.dark{ --bg:#0F2E33; --surface:#163D43; --line:#24525A; --ink:#EAF4F1; --ink-muted:#9DB8B5; --on-ink:#0F2E33; --jade-text:#5FD3B2; --sun:#FFC857; --sea-glass:#1B474E; }
+@media (prefers-color-scheme: dark){ :root{ --bg:#0F2E33; --surface:#163D43; --line:#24525A; --ink:#EAF4F1; --ink-muted:#9DB8B5; --on-ink:#0F2E33; --jade-text:#5FD3B2; --sun:#FFC857; --sea-glass:#1B474E; } }
+

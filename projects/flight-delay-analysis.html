@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-hero="lens">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why flight delays compound · Anuska Acharya</title>
+<meta name="description" content="A statistical analysis of 336,776 New York City flights from 2013, from exploration to hypothesis tests and regression.">
+<meta property="og:title" content="Why flight delays compound · Anuska Acharya">
+<meta property="og:description" content="A statistical analysis of 336,776 New York City flights from 2013, from exploration to hypothesis tests and regression.">
+<link rel="canonical" href="https://anuska58.github.io/projects/flight-delay-analysis.html">
+<meta property="og:url" content="https://anuska58.github.io/projects/flight-delay-analysis.html">
+<meta property="og:image" content="https://anuska58.github.io/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anuska Acharya, Data Scientist and UX Researcher. Data, with a human lens.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2E33">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header dark">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Anuska Acharya, home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27 4h10l23 56H46l-5-12H23l-5 12H4zM27 20v24.5l5.6-5.2 4.2 8.4 5.6-2.6-4.2-8.2h8.3z"/><path class="cursor" d="M30 26.5v11l3.6-3.4 4.4 8.8 1.6-.8-4.3-8.6h5.4z"/></svg><span>Anuska Acharya</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a class="opt" href="../index.html#research">Research</a>
+      <a class="opt" href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="resume" href="../assets/Anuska-Acharya-Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="cs-hero dark">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="label">Case study 05 · Statistical analysis</p>
+      <h1 class="h1">When do flight delays compound, and how far do they carry?</h1>
+      <p class="lead">A statistical study of departure and arrival delays across 336,776 New York City flights in 2013, from exploratory patterns to hypothesis tests and regression.</p>
+      <dl class="meta"><div><dt>My role</dt><dd>Solo project: analysis, testing and modeling</dd></div><div><dt>Data</dt><dd>nycflights13, 336,776 flights</dd></div><div><dt>Methods</dt><dd>EDA, t-test, proportions test, ANOVA, OLS</dd></div><div><dt>Tools</dt><dd>R, tidyverse, ggplot2, Quarto</dd></div></dl>
+    </div>
+  </div>
+  <div class="cs-body">
+    <div class="wrap">
+<aside class="tldr reveal" aria-label="Summary"><div><p class="label">Problem</p><p>With 336,776 flights, almost everything is significant. Which delay patterns actually matter?</p></div><div><p class="label">What I did</p><p>Ran the full analysis on my own in R, from exploration to hypothesis tests and regression.</p></div><div><p class="label">Result</p><p>Evening flights leave about 26 minutes later, and departure delay explains 83.7% of arrival delay. Distance barely matters.</p></div></aside>
+<section class="reveal"><p class="label">The question</p><h2 class="h2">Which patterns matter, and which only look convincing?</h2><p>With 336,776 flights, almost any difference is statistically significant. So I set a practical threshold before testing: a difference of five minutes or more is one a traveler would notice. Each finding below reports both the test and the size of the effect.</p><p>The data is <a href="https://nycflights13.tidyverse.org/">nycflights13</a>: every departure from EWR, JFK and LGA in 2013. 9,430 flights had no arrival time, most likely cancelled or diverted, which left 327,346 complete records for modeling.</p></section>
+<section class="reveal"><p class="label">Process</p><h2 class="h2">From exploration to a model</h2><ol class="steps"><li><span><strong>Explore</strong> delay distributions by time, carrier, route and distance.</span></li><li><span><strong>Question rare groups</strong> in small carriers and routes before trusting their averages.</span></li><li><span><strong>Stress-test</strong> with repeated samples to see how much estimates move.</span></li><li><span><strong>Audit</strong> documentation, encoding and outliers.</span></li><li><span><strong>Estimate</strong> with confidence intervals, then <strong>test and model</strong> with Welch’s t-test, a two-sample proportions test, ANOVA and OLS regression.</span></li></ol></section>
+<section class="reveal"><p class="label">Findings</p><h2 class="h2">What the tests show</h2><div style="margin-top:32px"><div class="finding"><p class="label">Finding 01 · Time of day</p><h3 class="h2">Evening flights leave about 26 minutes later.</h3><p>Morning departures averaged 1.79 minutes of delay; evening departures averaged 27.79. The 95% confidence interval puts the gap at no less than 25.7 minutes, far past the five-minute threshold.</p><figure class="chart" data-chart="flight-time"><figcaption>Mean departure delay, morning vs. evening</figcaption><p class="chart-note">Welch t = 142.09, df = 125,496, p &lt; 2.2 × 10⁻¹⁶. Groups use actual, not scheduled, departure time.</p></figure></div><div class="finding"><p class="label">Finding 02 · Distance</p><h3 class="h2">Distance barely changes the odds of arriving late.</h3><p>41.7% of short flights and 39.2% of long flights arrived late. The difference is statistically clear but only 2.5 points: real, and practically modest.</p><figure class="chart" data-chart="flight-distance"><figcaption>Share of flights arriving late, by distance</figcaption><p class="chart-note">χ² = 209.23, p &lt; 2.2 × 10⁻¹⁶. 95% CI for long minus short: −2.84 to −2.16 points.</p></figure></div><div class="finding"><p class="label">Finding 03 · Propagation</p><h3 class="h2">A late departure becomes a late arrival.</h3><p>Each minute of departure delay went with 1.019 minutes of arrival delay, and departure delay explained 83.7% of the variation in arrival delay. Flights recover about six minutes in the air, then the delay carries straight through.</p><figure class="chart" data-chart="flight-propagation"><figcaption>Fitted arrival delay vs. departure delay</figcaption><p class="chart-note">OLS on 327,346 flights: arrival = −5.90 + 1.019 × departure, R² = 0.8369, residual SE 18.03 min. Fitted values, not individual flights.</p></figure></div></div></section>
+<section class="reveal"><p class="label">Data care</p><h2 class="h2">Small decisions that change the answer</h2><ul class="points"><li>Mean departure delay is 12.6 minutes when early departures count as negative values, and 34.9 when they are dropped. I reported which one each figure uses.</li><li>The 1.5 × IQR rule flags delays over 35 minutes as outliers. I kept them, because they are real disruptions, not errors.</li></ul></section>
+<section class="reveal"><p class="label">Limitations</p><h2 class="h2">Read these results carefully</h2><ul class="points"><li>Association, not causation: these are observational records.</li><li>Comparisons are unadjusted for route, airport, weather, aircraft and schedule mix.</li><li>Very large samples make small effects significant, so effect sizes matter more than p-values here.</li><li>Complete-case analysis leaves out cancelled and diverted flights, so it may understate total disruption.</li></ul></section>
+<section class="reveal"><p class="label">Reproduce it</p><h2 class="h2">Seven R notebooks on RPubs</h2><ul class="linklist"><li><a href="https://rpubs.com/AnuskaAcharya/datadive">Exploratory summary <span aria-hidden="true">↗</span></a></li><li><a href="https://rpubs.com/AnuskaAcharya/1392733">Probability and rare groups <span aria-hidden="true">↗</span></a></li><li><a href="https://rpubs.com/AnuskaAcharya/1395470">Sampling variability and anomalies <span aria-hidden="true">↗</span></a></li><li><a href="https://rpubs.com/AnuskaAcharya/1397683">Documentation and data understanding <span aria-hidden="true">↗</span></a></li><li><a href="https://rpubs.com/AnuskaAcharya/1399763">Confidence intervals <span aria-hidden="true">↗</span></a></li><li><a href="https://rpubs.com/AnuskaAcharya/1404172">Hypothesis testing <span aria-hidden="true">↗</span></a></li><li><a href="https://rpubs.com/AnuskaAcharya/1407359">ANOVA and regression modeling <span aria-hidden="true">↗</span></a></li></ul></section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer dark" id="contact">
+  <div class="wrap">
+    <div class="next-case">
+      <div><p class="label">Next case study</p><a class="big" href="chatgpt-image-ux-research.html" style="margin-top:12px">Making images with ChatGPT <span class="arrow" aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Anuska Acharya · <a href="mailto:anuskaacharya06@gmail.com">anuskaacharya06@gmail.com</a> · <a href="https://www.linkedin.com/in/anuskaach/">LinkedIn</a> · <a href="https://github.com/anuska58">GitHub</a> · <a href="../assets/Anuska-Acharya-Resume.pdf">Résumé</a></span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27 4h10l23 56H46l-5-12H23l-5 12H4zM27 20v24.5l5.6-5.2 4.2 8.4 5.6-2.6-4.2-8.2h8.3z"/><path class="cursor" d="M30 26.5v11l3.6-3.4 4.4 8.8 1.6-.8-4.3-8.6h5.4z"/></svg>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/charts.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

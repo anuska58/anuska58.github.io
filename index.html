@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" data-hero="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuska Acharya · Data Scientist &amp; UX Researcher</title>
+<meta name="claude:search" content="A personal portfolio website for a data scientist and UX researcher, with an interactive dot-field hero that forms a name, a scatter plot or a journey curve under a cursor lens. Visitors browse case studies with charts, a research paper, experience and contact links. Deep teal and mist palette with a single sun-yellow accent, set in Geist.">
+<meta name="description" content="Anuska Acharya is an applied data science graduate student specializing in UX at Indiana University Indianapolis. Case studies in data analysis and UX research.">
+<meta property="og:title" content="Anuska Acharya · Data Scientist & UX Researcher">
+<meta property="og:description" content="Data, with a human lens. Case studies in data analysis and UX research.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://anuska58.github.io/">
+<meta property="og:url" content="https://anuska58.github.io/">
+<meta property="og:image" content="https://anuska58.github.io/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anuska Acharya, Data Scientist and UX Researcher. Data, with a human lens.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2E33">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header dark">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Anuska Acharya, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27 4h10l23 56H46l-5-12H23l-5 12H4zM27 20v24.5l5.6-5.2 4.2 8.4 5.6-2.6-4.2-8.2h8.3z"/><path class="cursor" d="M30 26.5v11l3.6-3.4 4.4 8.8 1.6-.8-4.3-8.6h5.4z"/></svg>
+      <span>Anuska Acharya</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="opt" href="#research">Research</a>
+      <a href="#work">Work</a>
+      <a class="opt" href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="resume" href="assets/Anuska-Acharya-Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero dark" id="top" aria-labelledby="hero-name">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <h1 class="sr-only" id="hero-name">Anuska Acharya, Data Scientist and UX Researcher</h1>
+      <p class="label" aria-hidden="true">Data Scientist &amp; UX Researcher</p>
+      <p class="h-hero">Data, with a <em>human</em> lens.</p>
+      <p class="lead">I turn messy questions into evidence people can use.</p>
+      <p class="avail"><span class="avail-dot" aria-hidden="true"></span>Open to full-time data science and UX research roles from June 2027</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">See the work <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="hero-controls">
+        <button type="button" class="sort-btn" data-sort>Sort the dots</button>
+        <p class="hint" aria-hidden="true">
+          <span data-v="lens"><span class="mouse">Move your cursor. It's a lens.</span><span class="touch">Touch and drag. It's a lens.</span></span>
+          <span data-v="network"><span class="mouse">Move your cursor to connect the dots.</span><span class="touch">Touch and drag to connect the dots.</span></span>
+          <span data-v="sort">Or click anywhere in the dots.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research" aria-labelledby="research-title">
+    <div class="wrap research">
+      <div class="prose reveal">
+        <p class="label">Research · ASIS&amp;T 2026</p>
+        <h2 class="h1" id="research-title">How AI models get reused at scale.</h2>
+        <p>Our poster paper <cite><a href="https://doi.org/10.1002/pra2.70237">Understanding Model Reuse Patterns at Scale on Hugging Face</a></cite> (Park, Acharya and Jayathilake) was accepted at the 89th Annual Meeting of ASIS&amp;T in 2026. We traced the lineage of 341,070 text-generation models and found that reuse rarely leaves its model family, and rarely runs deep.</p>
+        <p class="muted">I led the formal analysis, methodology and data curation pipelines, and co-drafted the manuscript.</p>
+        <p><a class="more" href="https://doi.org/10.1002/pra2.70237">Read the paper <span aria-hidden="true">↗</span></a></p>
+        <p class="muted next-up"><span class="label">In progress</span><br>Extending the lineage study across the wider Hugging Face ecosystem, to trace reuse, derivation and lineage depth beyond text generation.</p>
+      </div>
+      <div class="panel reveal">
+        <figure class="chart" data-chart="lineage">
+          <figcaption>Where reuse stays, across 341,070 models</figcaption>
+          <p class="chart-note">Text-generation models on Hugging Face.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">Selected work</p>
+        <h2 class="h1" id="work-title">Six projects across data science and UX research.</h2>
+      </div>
+      <div class="projects grid">
+        <article class="project reveal">
+          <div class="project-text">
+            <p class="label">Interaction design · Fall 2026</p>
+            <h3 class="h2"><a href="projects/jamspecs-ar-wearable.html">JamSpecs: AR support for concertgoers</a></h3>
+            <p>AR glasses and a companion app that help people notice harmful sound and find a quieter, cooler space at a concert. Designed through sketching, role-play and three rounds of prototype testing.</p>
+            <span class="more" aria-hidden="true">Read the case study <span class="arrow">→</span></span>
+          </div>
+          <div class="project-visual has-img"><img src="assets/img/projects/jamspecs-cover.jpg" alt="A hand-drawn companion app screen beside paper overlay cards for the AR glasses" loading="lazy"></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-text">
+            <p class="label">Usability evaluation · Fall 2026</p>
+            <h3 class="h2"><a href="projects/seth-lab-usability.html">Does a lab website help students take the next step?</a></h3>
+            <p>A study with eight students on a research lab’s website. Everyone found a project they liked, but only half could find who to contact on their own.</p>
+            <span class="more" aria-hidden="true">Read the case study <span class="arrow">→</span></span>
+          </div>
+          <div class="project-visual">
+            <figure class="chart" data-chart="seth-issues-top">
+              <figcaption>Most common usability issues</figcaption>
+              <p class="chart-note">Participants who hit each issue, out of 8.</p>
+            </figure>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-text">
+            <p class="label">Machine learning research · Fall 2026</p>
+            <h3 class="h2"><a href="projects/enn-bankruptcy-prediction.html">What does ENN trade for its score?</a></h3>
+            <p>A reproduction and stress test of a bankruptcy-prediction result on 6,819 companies. Undersampling raised the score, but by trading missed bankruptcies for fewer false alarms.</p>
+            <span class="more" aria-hidden="true">Read the case study <span class="arrow">→</span></span>
+          </div>
+          <div class="project-visual">
+            <figure class="chart" data-chart="enn-subgroups">
+              <figcaption>Share classified correctly, without and with ENN</figcaption>
+              <div class="legend"><span><i class="a"></i>Without ENN</span><span><i class="b"></i>With ENN</span></div>
+              <p class="chart-note">Healthy rows: correct classification. Bankrupt rows: recall.</p>
+            </figure>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-text">
+            <p class="label">Interactive analysis · 2026</p>
+            <h3 class="h2"><a href="projects/himalayan-expedition.html">Himalayan expedition risk</a></h3>
+            <p>A dashboard built on 11,358 expedition records from 1950 to 2024. It compares risk, success, team size, season and altitude, and keeps the denominator behind every number in view.</p>
+            <span class="more" aria-hidden="true">Read the case study <span class="arrow">→</span></span>
+          </div>
+          <div class="project-visual">
+            <figure class="chart" data-chart="himalaya-season">
+              <figcaption>Member deaths per 100 expeditions, by season</figcaption>
+              <p class="chart-note">Himalayan Database, 1950–2024. Summer has few expeditions, so its value is less certain.</p>
+            </figure>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-text">
+            <p class="label">Statistical analysis · R</p>
+            <h3 class="h2"><a href="projects/flight-delay-analysis.html">Why flight delays compound</a></h3>
+            <p>An analysis of 336,776 New York City flights from 2013. Evening departures left about 26 minutes later than morning ones, and departure delay tracked arrival delay almost minute for minute.</p>
+            <span class="more" aria-hidden="true">Read the case study <span class="arrow">→</span></span>
+          </div>
+          <div class="project-visual">
+            <figure class="chart" data-chart="flight-time">
+              <figcaption>Mean departure delay, morning vs. evening</figcaption>
+              <p class="chart-note">nycflights13, EWR, JFK and LGA. Welch’s t-test, p &lt; 2.2 × 10⁻¹⁶.</p>
+            </figure>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="project-text">
+            <p class="label">UX research · Fall 2026</p>
+            <h3 class="h2"><a href="projects/chatgpt-image-ux-research.html">Making images with ChatGPT</a></h3>
+            <p>A team study with eight students, using interviews, think-aloud testing and the System Usability Scale. People found it easy to use, but fixing one detail often broke another.</p>
+            <span class="more" aria-hidden="true">Read the case study <span class="arrow">→</span></span>
+          </div>
+          <div class="project-visual">
+            <figure class="chart" data-chart="sus-scores">
+              <figcaption>System Usability Scale score, by participant</figcaption>
+              <p class="chart-note">n = 8. Mean 80.0 (SD 14.21), above the typical average of 68.</p>
+            </figure>
+          </div>
+        </article>
+      </div>
+      <div class="more-work reveal">
+        <p class="label">Also built · Database design · SQL</p>
+        <h3 class="h3">BLACKPINK World Tour database</h3>
+        <p>A 17-table relational database in MariaDB for running a global concert tour, covering venues, setlists, ticketing, payments, staff and sponsors. I wrote the business rules, data dictionary and ER diagram, and normalized the design to third normal form. I enforced integrity with primary keys, foreign keys and check constraints, and wrote SQL with joins, subqueries and aggregates, for example to find sponsorships above the average.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">Experience</p>
+        <h2 class="h1" id="exp-title">Research, teaching, design and building.</h2>
+      </div>
+      <ol class="timeline reveal">
+        <li class="job">
+          <p class="when">Jan 2026 – now</p>
+          <div>
+            <h3>Research Assistant, model lineage</h3>
+            <p class="org">Indiana University</p>
+            <p>I collected a dataset of 3 million Hugging Face models with their model cards, and map model lineage and dependencies with Python and NetworkX. This work became our ASIS&amp;T 2026 poster paper, and a broader study is under way. I also run qualitative content analysis, set coding protocols and check intercoder reliability.</p>
+          </div>
+        </li>
+        <li class="job">
+          <p class="when">Sep 2025 – now</p>
+          <div>
+            <h3>Research Assistant, HCI</h3>
+            <p class="org">Department of Human-Computer Interaction, Indiana University</p>
+            <p>I filter, clean and preprocess spatial GIS data for upcoming confidential research, and build Python pipelines that collected 3.15 million articles for NLP analysis.</p>
+          </div>
+        </li>
+        <li class="job">
+          <p class="when">Jun 2026 – now</p>
+          <div>
+            <h3>International Student Success Program Assistant</h3>
+            <p class="org">Indiana University</p>
+            <p>I run 1:1 Coffee Connection sessions that help international students with résumés, CPT/OPT and internship searches, and I organize student-success events and analyze attendance to improve engagement.</p>
+          </div>
+        </li>
+        <li class="job">
+          <p class="when">Nov 2024 – Apr 2025</p>
+          <div>
+            <h3>IT Consultant</h3>
+            <p class="org">XDezo Technologies, Pokhara, Nepal</p>
+            <p>I redesigned an academy website through user research and iterative prototyping. Task success and time on task improved by 30%, content became easier to find, and navigation became consistent across every page. I then trained more than ten employees on the new workflows.</p>
+          </div>
+        </li>
+        <li class="job">
+          <p class="when">Jul 2023 – Mar 2024</p>
+          <div>
+            <h3>Skill Officer</h3>
+            <p class="org">ING Skill Academy, Kathmandu, Nepal</p>
+            <p>I organized national technology events that reached more than 55,000 students and taught sessions on AI and cybersecurity.</p>
+          </div>
+        </li>
+        <li class="job">
+          <p class="when">Oct 2022 – May 2023</p>
+          <div>
+            <h3>Graphic Design Instructor</h3>
+            <p class="org">XDezo Technologies, Pokhara, Nepal · Part-time</p>
+            <p>I taught design fundamentals like layout, color theory and visual hierarchy, demonstrated Photoshop, Illustrator, InDesign and XD, built course materials and assessments, and gave students individual feedback on their projects and portfolios.</p>
+          </div>
+        </li>
+        <li class="job">
+          <p class="when">Jul 2022 – Sep 2022</p>
+          <div>
+            <h3>Graphic Design Intern</h3>
+            <p class="org">XDezo Technologies, Pokhara, Nepal</p>
+            <p>I designed banners, festive posts and Facebook covers for courses and events, adapted the company logo for different themes, and worked on client branding with the design team.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-intro">
+        <figure class="portrait reveal"><img src="assets/img/anuska-acharya.jpg" alt="Anuska Acharya smiling, in a gray blazer, in a bright glass hallway" width="800" height="1000" loading="lazy"></figure>
+        <div class="prose reveal">
+        <p class="label">About</p>
+        <h2 class="h1" id="about-title" style="margin:12px 0 28px">Between the spreadsheet and the person using it.</h2>
+        <p>I'm an Applied Data Science graduate student at Indiana University Indianapolis, specializing in UX. I study human behavior, complex systems and the data products that make answers easier to see.</p>
+        <p>The work I enjoy most moves between both sides: from an interview transcript to a network graph, or from a statistical result to an interface that gives someone a clearer next step.</p>
+      </div>
+      </div>
+      <div class="facts facts-row reveal">
+        <div>
+          <h3 class="label">Education</h3>
+          <ul>
+            <li><strong>M.S. Applied Data Science, UX specialization</strong><span>Indiana University Luddy School of Informatics, Computing and Engineering · Expected May 2027 · GPA 3.86/4.00</span></li>
+            <li><strong>B.Sc. Computing, First Class Honors</strong><span>Informatics College Pokhara (London Metropolitan University, UK) · October 2023</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label">Toolkit</h3>
+          <ul>
+            <li><strong>Analyze</strong><span>Python, R, SQL, pandas, NumPy, scikit-learn, imbalanced-learn, SHAP, NetworkX, hypothesis testing, regression</span></li>
+            <li><strong>Research</strong><span>User research, usability testing, qualitative content analysis, network analysis, GIS analysis</span></li>
+            <li><strong>Visualize</strong><span>Tableau, Plotly Dash, ggplot2, Matplotlib, Seaborn, Streamlit, Quarto</span></li>
+            <li><strong>Design and build</strong><span>Figma, Adobe XD, Balsamiq, Photoshop, Illustrator, Git, GitHub, Google Colab</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label">Certifications and awards</h3>
+          <ul>
+            <li><strong>Foundations of UX Design</strong><span>Google · 2024</span></li>
+            <li><strong>Introduction to Data Science</strong><span>Simplilearn · 2024</span></li>
+            <li><strong>AAA Scholarship</strong><span>2021–2023</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer dark" id="contact">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h2 class="h1">Hiring, or curious about my work? Let's talk.</h2>
+    <p class="avail"><span class="avail-dot" aria-hidden="true"></span>Open to full-time data science and UX research roles from June 2027. M.S. expected May 2027.</p>
+    <a class="email" href="mailto:anuskaacharya06@gmail.com">anuskaacharya06@gmail.com</a>
+    <div class="links">
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/anuskaach/" rel="me">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/anuska58" rel="me">GitHub</a>
+      <a class="btn btn-ghost" href="https://rpubs.com/AnuskaAcharya" rel="me">RPubs</a>
+      <a class="btn btn-primary" href="assets/Anuska-Acharya-Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Anuska Acharya</span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27 4h10l23 56H46l-5-12H23l-5 12H4zM27 20v24.5l5.6-5.2 4.2 8.4 5.6-2.6-4.2-8.2h8.3z"/><path class="cursor" d="M30 26.5v11l3.6-3.4 4.4 8.8 1.6-.8-4.3-8.6h5.4z"/></svg>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/charts.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

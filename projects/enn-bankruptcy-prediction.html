@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-hero="lens">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does ENN trade for its score? · Anuska Acharya</title>
+<meta name="description" content="A machine learning study that reproduces a bankruptcy-prediction result and tests whether ENN undersampling makes a Naive Bayes model rely on fewer ratios and break more easily.">
+<meta property="og:title" content="What does ENN trade for its score? · Anuska Acharya">
+<meta property="og:description" content="A machine learning study that reproduces a bankruptcy-prediction result and tests whether ENN undersampling makes a Naive Bayes model rely on fewer ratios and break more easily.">
+<link rel="canonical" href="https://anuska58.github.io/projects/enn-bankruptcy-prediction.html">
+<meta property="og:url" content="https://anuska58.github.io/projects/enn-bankruptcy-prediction.html">
+<meta property="og:image" content="https://anuska58.github.io/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anuska Acharya, Data Scientist and UX Researcher. Data, with a human lens.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2E33">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header dark">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Anuska Acharya, home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27 4h10l23 56H46l-5-12H23l-5 12H4zM27 20v24.5l5.6-5.2 4.2 8.4 5.6-2.6-4.2-8.2h8.3z"/><path class="cursor" d="M30 26.5v11l3.6-3.4 4.4 8.8 1.6-.8-4.3-8.6h5.4z"/></svg><span>Anuska Acharya</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a class="opt" href="../index.html#research">Research</a>
+      <a class="opt" href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="resume" href="../assets/Anuska-Acharya-Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="cs-hero dark">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="label">Case study 03 · Machine learning research</p>
+      <h1 class="h1">What does ENN trade for its score?</h1>
+      <p class="lead">A reproduction and stress test of a bankruptcy-prediction result: does removing borderline examples with Edited Nearest Neighbors make a Naive Bayes model rely on fewer ratios and break more easily?</p>
+      <dl class="meta"><div><dt>My role</dt><dd>Project planning, stress testing, report writing</dd></div><div><dt>Course</dt><dd>DSCI 515 · Fall 2026</dd></div><div><dt>Team</dt><dd>Anuska Acharya, Tejaswi Nallagutta, Vignesh Gutta</dd></div><div><dt>Tools</dt><dd>Python, scikit-learn, imbalanced-learn, SHAP, Colab</dd></div></dl>
+    </div>
+  </div>
+  <div class="cs-body">
+    <div class="wrap">
+<aside class="tldr reveal" aria-label="Summary"><div><p class="label">Problem</p><p>A study said ENN improves bankruptcy prediction. We asked what the model gives up for that score.</p></div><div><p class="label">What I did</p><p>Planned the project, designed and ran the stress test, and wrote the report.</p></div><div><p class="label">Result</p><p>The F2 gain (0.40 to 0.43) wasn’t significant (p = 0.14). ENN cut 880 false alarms but missed 39 more bankruptcies.</p></div></aside>
+<section class="reveal"><p class="label">The problem</p><h2 class="h2">When 97% accuracy means nothing</h2><p>The data covers 6,819 Taiwanese companies, each described by 95 financial ratios such as the current ratio, debt ratio and return on assets. Only 220 went bankrupt. A model that called every company healthy would be 96.77% accurate and catch no bankruptcies, so we used F2, which weighs catching bankruptcies more than avoiding false alarms.</p><p>A published study reported that removing hard training examples with Edited Nearest Neighbors (ENN) raised a Gaussian Naive Bayes model’s F2 score. ENN deletes healthy companies that sit close to bankrupt ones. But those borderline companies may carry useful evidence, and a higher score doesn’t tell you what the model now relies on.</p></section>
+<section class="reveal"><p class="label">Hypothesis</p><h2 class="h2">“Borderline Erasure”</h2><p>We proposed that ENN buys its higher score by erasing borderline evidence, and tested two consequences. I planned the project with the team, designed and ran the stress test, and wrote the report.</p><ol class="steps"><li><span><strong>H1.</strong> The model leans on fewer ratios: the top three ratios hold a larger share of its attributions.</span></li><li><span><strong>H2.</strong> The model breaks more easily: small changes to borderline healthy companies flip more predictions to bankrupt.</span></li></ol></section>
+<section class="reveal"><p class="label">Method</p><h2 class="h2">Reproduce, explain, then stress-test</h2><ol class="steps"><li><span><strong>Reproduce.</strong> Log-transform and scale the ratios, then compare Naive Bayes with and without ENN on the same 30 cross-validation splits (10 folds, 3 repeats), using a corrected resampled t-test.</span></li><li><span><strong>Explain.</strong> Compute exact SHAP-style attributions from the model’s log-odds and check them against KernelSHAP.</span></li><li><span><strong>Stress-test.</strong> Nudge each borderline company’s most important ratios toward the bankrupt median by 0.05, 0.10 and 0.25 standard deviations, and count flipped predictions against random controls.</span></li><li><span><strong>Check robustness.</strong> Repeat without highly correlated ratios and with a stricter ENN rule.</span></li></ol></section>
+<section class="reveal"><p class="label">Findings</p><h2 class="h2">What the experiments show</h2><div style="margin-top:32px"><div class="finding"><p class="label">Finding 01 · Performance</p><h3 class="h2">The score went up, but not reliably.</h3><p>We reproduced the reported trend: mean F2 rose from 0.4017 to 0.4289, and ENN did better in 21 of the 30 splits. The corrected test gives p = 0.1438, and the 95% confidence interval for the gain includes zero.</p><figure class="chart" data-chart="enn-f2"><figcaption>Mean F2 score, without and with ENN</figcaption><p class="chart-note">30 paired cross-validation splits. Corrected resampled t-test, p = 0.1438.</p></figure></div><div class="finding"><p class="label">Finding 02 · The hypothesis</p><h3 class="h2">Neither predicted effect showed up.</h3><p>The top three ratios held 82.683% of attributions without ENN and 83.841% with it (p = 0.543). In the stress test, the ENN model flipped fewer predictions at every nudge size, the opposite of what we expected, though none of the differences were significant (p from 0.27 to 0.46). The evidence doesn’t support Borderline Erasure under these conditions.</p><figure class="chart" data-chart="enn-flips"><figcaption>Predictions flipped to bankrupt, by nudge size</figcaption><div class="legend"><span><i class="a"></i>Without ENN</span><span><i class="b"></i>With ENN</span></div><p class="chart-note">417 borderline healthy companies. Nudges applied to each company’s top three ratios. Pooled across 3 repeats.</p></figure></div><div class="finding"><p class="label">Finding 03 · The trade-off</p><h3 class="h2">ENN trades missed bankruptcies for fewer false alarms.</h3><p>With ENN, the model called fewer companies bankrupt. Across the three repeats it raised 880 fewer false alarms but missed 39 more real bankruptcies. Borderline healthy companies were classified correctly more often, while isolated bankruptcies with no bankrupt neighbors were missed most.</p><table class="data" style="margin-top:24px"><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>False alarms</th><th>Missed bankruptcies</th></tr></thead><tbody><tr><td>Without ENN</td><td class="num">0.147</td><td class="num">0.761</td><td class="num">3,476</td><td class="num">158</td></tr><tr><td>With ENN</td><td class="num">0.180</td><td class="num">0.702</td><td class="num">2,596</td><td class="num">197</td></tr></tbody></table><p class="chart-note" style="margin-top:8px">Means across 30 splits; counts summed across 3 repeats.</p><figure class="chart" data-chart="enn-subgroups"><figcaption>Share classified correctly, by type of company</figcaption><div class="legend"><span><i class="a"></i>Without ENN</span><span><i class="b"></i>With ENN</span></div><p class="chart-note">Healthy rows show correct classification; bankrupt rows show recall. Descriptive, across 3 repeats.</p></figure></div><div class="finding"><p class="label">Finding 04 · Why</p><h3 class="h2">Tiny variances, huge contributions.</h3><p>Some ratios, like Cash Flow to Sales, had a nearly zero variance for bankrupt companies. Dividing by it produced enormous log-odds contributions for a handful of companies, which inflated average concentration. Breaking the change down showed that shifts in the learned likelihoods, not the class prior, explain why the ENN model predicts bankruptcy less often.</p></div></div></section>
+<section class="reveal"><p class="label">Limitations</p><h2 class="h2">How far this goes</h2><ul class="points"><li>One historical dataset with only 220 bankruptcies; repeated cross-validation reuses companies.</li><li>Naive Bayes assumes independent, Gaussian ratios, which financial ratios are not.</li><li>The stress test only covers borderline companies both models first called healthy.</li><li>We matched the baseline’s preprocessing as closely as we could, but it isn’t fully documented, so this is a close reproduction rather than an exact one.</li></ul><p style="margin-top:24px">Next, we’d tune variance smoothing, validate on other years or countries, and compare a Random Forest with TreeSHAP.</p></section>
+<section class="reveal"><p class="label">Reproduce it</p><h2 class="h2">Code and data</h2><ul class="linklist"><li><a href="https://github.com/Tejaswinns/Taiwan-Bankrupcy-Project">Project code (Google Colab notebook) <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/anuska58/taiwan_dataset">Dataset <span aria-hidden="true">↗</span></a></li></ul></section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer dark" id="contact">
+  <div class="wrap">
+    <div class="next-case">
+      <div><p class="label">Next case study</p><a class="big" href="himalayan-expedition.html" style="margin-top:12px">Himalayan expedition risk <span class="arrow" aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Anuska Acharya · <a href="mailto:anuskaacharya06@gmail.com">anuskaacharya06@gmail.com</a> · <a href="https://www.linkedin.com/in/anuskaach/">LinkedIn</a> · <a href="https://github.com/anuska58">GitHub</a> · <a href="../assets/Anuska-Acharya-Resume.pdf">Résumé</a></span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M27 4h10l23 56H46l-5-12H23l-5 12H4zM27 20v24.5l5.6-5.2 4.2 8.4 5.6-2.6-4.2-8.2h8.3z"/><path class="cursor" d="M30 26.5v11l3.6-3.4 4.4 8.8 1.6-.8-4.3-8.6h5.4z"/></svg>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/charts.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
